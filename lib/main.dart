@@ -1,24 +1,19 @@
-// import 'package:fluent_ui/fluent_ui.dart';
+import 'package:dart/user/view/login_screen.dart';
 import 'package:flutter/material.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(const _App());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class _App extends StatelessWidget {
+  const _App({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      home: Scaffold(
-        appBar: AppBar(
-          actions: [Icon(Icons.star), Icon(Icons.star)],
-          leading: Icon(Icons.star),
-          title: Text('data'),
-        ),
-        body: SizedBox(),
-      ),
+      theme: ThemeData(fontFamily: 'NotoSans'),
+      debugShowCheckedModeBanner: false,
+      home: LoginScreen(),
     );
   }
 }
