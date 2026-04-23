@@ -23,12 +23,6 @@ class _LoginScreenState extends State<LoginScreen> {
   Widget build(BuildContext context) {
     final dio = Dio();
 
-    // localhost
-    final emulatorIp = '10.0.2.2:3000';
-    final simulatirIp = '127.0.0.1:3000';
-
-    final ip = Platform.isAndroid ? emulatorIp : simulatirIp;
-
     return DefaultLayout(
       child: SingleChildScrollView(
         keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
@@ -99,18 +93,8 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   child: Text('로그인'),
                 ),
-                ElevatedButton(
-                  onPressed: () async {
-                    final refreshToken =
-                        'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InRlc3RAY29kZWZhY3RvcnkuYWkiLCJzdWIiOiJmNTViMzJkMi00ZDY4LTRjMWUtYTNjYS1kYTlkN2QwZDkyZTUiLCJ0eXBlIjoicmVmcmVzaCIsImlhdCI6MTc3NjgyMjE0MSwiZXhwIjoxNzc2OTA4NTQxfQ.RS_CiUe7_0V7dPrb_ysSSBcbS0FAtbW0ZFJRwRW7Ahs';
-                    final res = await dio.post(
-                      'http://$ip/auth/token',
-                      options: Options(
-                        headers: {'authorization': 'Bearer $refreshToken'},
-                      ),
-                    );
-                    print(res.data);
-                  },
+                TextButton(
+                  onPressed: () async {},
                   style: TextButton.styleFrom(foregroundColor: Colors.black),
                   child: Text('회원가입'),
                 ),
