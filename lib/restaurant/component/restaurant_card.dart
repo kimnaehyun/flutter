@@ -15,7 +15,7 @@ class RestaurantCard extends StatelessWidget {
   // 배송 비용
   final int deliveryFee;
   // 평균 평점
-  final double rating;
+  final double ratings;
 
   const RestaurantCard({
     super.key,
@@ -25,7 +25,7 @@ class RestaurantCard extends StatelessWidget {
     required this.ratingsCount,
     required this.deliveryTime,
     required this.deliveryFee,
-    required this.rating,
+    required this.ratings,
   });
 
   @override
@@ -49,7 +49,7 @@ class RestaurantCard extends StatelessWidget {
             const SizedBox(height: 8.0),
             Row(
               children: [
-                _IconText(icon: Icons.star, lable: rating.toString()),
+                _IconText(icon: Icons.star, lable: ratings.toString()),
                 rederDot(),
                 _IconText(icon: Icons.receipt, lable: ratingsCount.toString()),
                 rederDot(),
